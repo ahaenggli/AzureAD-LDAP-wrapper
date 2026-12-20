@@ -1,15 +1,20 @@
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 ENV NODE_ENV="production"
+RUN apk update && apk upgrade npm nodejs
 
 WORKDIR /app
 COPY --chown=node:node . .
 
-RUN npm install --omit=dev \
+RUN npm ci --omit=dev \
     && npm prune --omit=dev
+RUN npm audit fix --force
+RUN npm uninstall tar
 
-FROM node:24-alpine AS final
+FROM node:26-alpine AS final
 RUN apk add --no-cache tini su-exec
+RUN apk update && apk upgrade nodejs
 RUN apk upgrade -U --no-cache
+RUN apk del npm
 
 ENV NODE_ENV="production"
 ENV LDAP_DOMAIN="example.com"

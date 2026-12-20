@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] (in 'dev')
 
+## [2.1.1] - 2026-12-20
+
+## Changed
+
+- Updated npm dependencies.
+- Dockerfile Upgraded from Node.js 24 to Node.js 26 LTS.  
+
 ## [2.1.0] - 2026-10-25
 
 ## Changed

@@ -1,6 +1,6 @@
 {
   "name": "AzureAD-LDAP-wrapper",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "commonjs",
   "engines": {
     "node": ">=17"
@@ -19,7 +19,7 @@
     "url": "https://github.com/ahaenggli/AzureAD-LDAP-wrapper"
   },
   "dependencies": {
-    "@azure/msal-node": "^7.2.4",
+    "@azure/msal-node": "^7.2.5",
     "axios": "~1.22.0",
     "diacritic": "0.0.2",
     "dotenv": "^18.0.9",

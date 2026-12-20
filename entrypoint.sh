@@ -4,25 +4,28 @@ set -e
 
 # check UID for conflicts
 EXISTING_USER=$(getent passwd "$PUID" | cut -d: -f1)
+
 if [ -n "$EXISTING_USER" ] && [ "$EXISTING_USER" != "node" ]; then
     echo "Error: UID $PUID already used by internal user '$EXISTING_USER'"
     exit 1
 fi
 
-# check GID for conflicts
-EXISTING_GROUP=$(getent group "$PGID" | cut -d: -f1)
-if [ -n "$EXISTING_GROUP" ] && [ "$EXISTING_GROUP" != "node" ]; then
-    echo "Error: GID $PGID already used by internal group '$EXISTING_GROUP'"
-    exit 1
-fi
-
-# change UID/GID if needed
+# change UID if needed
 if [ "$(id -u node)" != "$PUID" ]; then
     usermod -u "$PUID" node
 fi
 
-if [ "$(getent group node | cut -d: -f3)" != "$PGID" ]; then
+# check GID
+EXISTING_GROUP=$(getent group "$PGID" | cut -d: -f1)
+
+if [ -n "$EXISTING_GROUP" ]; then
+    # reuse existing group
+    echo "Using existing group '$EXISTING_GROUP' (GID $PGID)"
+    usermod -g "$PGID" node
+else
+    # change GID of node group
     groupmod -g "$PGID" node
+    usermod -g "$PGID" node
 fi
 
 mkdir -p /app/.cache 
